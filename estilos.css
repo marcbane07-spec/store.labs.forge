@@ -1,0 +1,588 @@
+@font-face{font-family:Anton;src:url(fuentes/Anton-Regular.woff) format("woff");font-display:swap}
+@font-face{font-family:Barlow;src:url(fuentes/Barlow-Regular.woff) format("woff");font-weight:400;font-display:swap}
+@font-face{font-family:Barlow;src:url(fuentes/Barlow-SemiBold.woff) format("woff");font-weight:600;font-display:swap}
+@font-face{font-family:"Barlow Condensed";src:url(fuentes/BarlowCondensed-Bold.woff) format("woff");font-weight:700;font-display:swap}
+
+/* COLORES: identidad oficial (escudo azul y dorado) más los tres de temporada.
+   Reglas: la página alterna tres cielos, noche, oro y hielo, igual que las piezas de redes; sobre noche, el oro es de precio, botón y fuego; un solo rojo en toda la página, el del gorro; tinta plana, sin degradados. */
+:root{
+  --noche:#0B1220;--tormenta:#1A2535;--piedra:#8B9099;--marmol:#ECE6DA;
+  --oro:#D8B465;--rayo:#F2CF6B;--bronce:#8A6420;
+  --hielo:#C3D5E4;--sombra-nieve:#7F9BB5;--rojo-gorro:#B3202A;
+
+  --nieve:var(--marmol);
+  --texto-noche:var(--marmol);
+  --texto-noche-2:#C9C6BF;        /* mármol apagado: texto secundario sobre noche */
+  --texto-nieve:var(--noche);
+  --texto-nieve-2:#444D5B;
+  --bronce-nieve:#6E4E15;         /* bronce un punto más oscuro: precio y avisos sobre nieve (6:1) */
+  --linea-noche:#3B475A;
+  --linea-nieve:#B9BDBF;
+  --borde-campo:#8B9099;
+  --whatsapp:#25D366;--whatsapp-hover:#3FE07C;
+  --velo:rgb(11 18 32/.78);
+
+  --titulo:Anton,Impact,sans-serif;
+  --etiqueta:"Barlow Condensed","Arial Narrow",sans-serif;
+  --cuerpo:Barlow,"Segoe UI",Arial,sans-serif;
+  --margen:clamp(16px,4.4vw,72px);
+  --barra:60px;
+  --foco:var(--rayo);
+
+  /* Cresta y canto de los bancos de nieve de la tienda: empiezan y terminan a la misma altura, así empatan en cualquier número de columnas. */
+  --cresta-1:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 400 40' preserveAspectRatio='none'%3E%3Cpath fill='%23ECE6DA' d='M0 25 34 17 88 10l52 9 40-6 58 11 50-14 54 7 58 8v16H0Z'/%3E%3Cpath fill='%23C3D5E4' d='m88 10 52 9-18 9-52 2-36-13ZM288 10l54 7-30 10-46 1-28-4Z'/%3E%3C/svg%3E");
+  --cresta-2:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 400 40' preserveAspectRatio='none'%3E%3Cpath fill='%23ECE6DA' d='M0 25 46 14l62 6 44-13 70 8 44 10 60-9 74 9v16H0Z'/%3E%3Cpath fill='%23C3D5E4' d='m152 7 70 8-22 11-58-1-34-5ZM326 16l74 9-60 5-74-5Z'/%3E%3C/svg%3E");
+  --cresta-3:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 400 40' preserveAspectRatio='none'%3E%3Cpath fill='%23ECE6DA' d='m0 25 70-3 48-13 40 5 66-4 60 13 46-8 70 10v16H0Z'/%3E%3Cpath fill='%23C3D5E4' d='m118 9 40 5-20 12-62 3-6-7ZM224 10l60 13-44 6-50-8Z'/%3E%3C/svg%3E");
+  /* El montón al pie de cada envase lleva una línea de Sombra de nieve: el envase se ve hundido, no recortado. */
+  --monton-1:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 300 100' preserveAspectRatio='none'%3E%3Cpath fill='%237F9BB5' d='m0 100 20-54 47-24 41 11 44-20 53 16 39-8 42 35 14 44Z'/%3E%3Cpath fill='%23ECE6DA' d='m0 100 22-46 46-24 40 12 44-20 52 16 38-8 40 34 18 36Z'/%3E%3Cpath fill='%23C3D5E4' d='m68 30 40 12-14 34-44 4-28-26ZM204 38l38-8 40 34-50 10-24-12Z'/%3E%3C/svg%3E");
+  --monton-2:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 300 100' preserveAspectRatio='none'%3E%3Cpath fill='%237F9BB5' d='m0 100 28-62 51-18 55 17 39-14 57 4 46 27 24 46Z'/%3E%3Cpath fill='%23ECE6DA' d='m0 100 30-54 50-18 54 18 38-14 56 4 44 26 28 38Z'/%3E%3Cpath fill='%23C3D5E4' d='m172 32 56 4 44 26-62 12-30-16ZM30 46l50-18 20 22-36 20Z'/%3E%3C/svg%3E");
+  --esq-1:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 26 26'%3E%3Cpath fill='%23C3D5E4' d='M0 0h26L0 26Z'/%3E%3C/svg%3E");
+  --esq-2:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 26 26'%3E%3Cpath fill='%23C3D5E4' d='M0 0h26v26Z'/%3E%3C/svg%3E");
+  --esq-3:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 26 26'%3E%3Cpath fill='%237F9BB5' d='M0 0v26h26Z'/%3E%3C/svg%3E");
+  --esq-4:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 26 26'%3E%3Cpath fill='%237F9BB5' d='M26 0v26H0Z'/%3E%3C/svg%3E");
+  --canto-1:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 400 24' preserveAspectRatio='none'%3E%3Cpath fill='%237F9BB5' d='M0 0h400v9l-46 2-14 9-18-10-62 3-20 11-16-12-58-3-16 8-12-9-66 5-18 9-14-11L0 9Z'/%3E%3Cpath fill='%23ECE6DA' d='M0 0h400v3l-60 4-80-3-90 4-80-4L0 4Z'/%3E%3C/svg%3E");
+  --canto-2:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 400 24' preserveAspectRatio='none'%3E%3Cpath fill='%237F9BB5' d='M0 0h400v9l-72 4-20 7-10-9-54-1-24 13-20-12-60-2-26 10-14-9-54 3L0 9Z'/%3E%3Cpath fill='%23ECE6DA' d='M0 0h400v4l-90 3-70-4-100 5-60-4L0 3Z'/%3E%3C/svg%3E")
+}
+*,*::before,*::after{box-sizing:border-box}
+/* El hueco de la barra de desplazamiento se aparta siempre: al abrir una ventana la página no se corre de lado. */
+html{scrollbar-gutter:stable;scroll-behavior:smooth;scroll-padding-top:calc(var(--barra) + 12px);-webkit-text-size-adjust:100%;background:var(--noche)}
+html:has(dialog[open]){overflow:hidden}
+body{margin:0;background:var(--noche);color:var(--texto-noche);font:400 1.0625rem/1.5 var(--cuerpo);overflow-x:clip}
+h1,h2,h3,h4,p,ul,ol,dl,dd,figure,fieldset{margin:0;padding:0}
+p,dd{text-wrap:pretty}   /* sin palabras solas en el último renglón */
+.portada-texto>p,#focos-cuenta,.condiciones,.pedir dd{text-wrap:balance}
+ul,ol{list-style:none}img,svg{display:block}img{max-width:100%}fieldset{border:0;min-width:0}
+h1,h2{font-family:var(--titulo);font-weight:400;line-height:1.08;text-wrap:balance}
+h2{font-size:clamp(2.25rem,5vw,4rem)}
+button,input,select{font:inherit;color:inherit}button,select{cursor:pointer}
+a{color:inherit;text-underline-offset:3px}
+[hidden],html:not(.temporada) .solo-temporada,.temporada .sin-temporada{display:none!important}
+:focus-visible{outline:3px solid var(--foco);outline-offset:3px}
+#resultados:focus{outline:0}
+.empezar,.gradas,.pedir-datos,dialog,.marcas,.temporada .cierre{--foco:var(--noche)}
+.dc-cab{--foco:var(--rayo)}
+.saltar{position:absolute;left:8px;top:-80px;z-index:20;background:var(--oro);color:var(--noche);padding:12px 16px}.saltar:focus{top:8px}
+.solo-lector{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%);white-space:nowrap}
+
+/* CAPAS: la nieve (1) cae detrás de todo lo que se lee (2). La escena de la portada queda debajo (0). */
+main>section>*:not(.escena),.pie>*{position:relative;z-index:2}
+.nieve{position:fixed;inset:0;z-index:1;width:100%;height:100%;pointer-events:none}
+.nieve-suelo{position:fixed;left:0;bottom:0;z-index:8;width:100%;pointer-events:none}
+
+.boton,.boton-linea{display:inline-flex;align-items:center;justify-content:center;min-height:50px;padding:10px 22px;border:2px solid var(--oro);background:var(--oro);color:var(--noche);font-weight:600;text-decoration:none;text-align:center}
+.boton:hover{background:var(--rayo);border-color:var(--rayo)}
+.boton-linea{background:none;border-color:currentColor;color:inherit}
+.boton-linea:hover{background:var(--marmol);border-color:var(--marmol);color:var(--noche)}
+.boton-wa{width:100%;background:var(--whatsapp);border-color:var(--whatsapp)}.boton-wa:hover{background:var(--whatsapp-hover);border-color:var(--whatsapp-hover)}
+.enlace{display:inline-flex;align-items:center;min-height:44px;padding:0;border:0;background:none;font-weight:600;text-decoration:underline;text-underline-offset:3px;text-align:left}
+
+/* ===== Barra ===== */
+.barra{position:sticky;top:0;z-index:10;display:flex;align-items:center;gap:4px;min-height:var(--barra);padding:0 var(--margen);background:var(--noche)}
+.barra-logo{margin-right:auto;padding:4px 0}.barra-logo img{width:118px;height:auto}
+.barra-nav{display:none}
+.barra-nav a,.barra-icono,.barra-carrito{display:flex;align-items:center;gap:8px;min-height:44px;min-width:42px;justify-content:center;font-weight:600;text-decoration:none}
+.barra-icono,.barra-carrito{padding:0;border:0;background:none}.barra svg{flex:none}
+.barra-nav a:hover,.barra-icono:hover,.barra-carrito:hover{color:var(--rayo)}
+.barra-wa span,.barra-carrito-t{display:none}
+.barra-carrito{padding-left:6px}
+.barra-carrito b{min-width:26px;padding:1px 7px;background:var(--oro);color:var(--noche);text-align:center}
+#musica span,.barra-ancha{display:none}[data-musica][aria-pressed=true] span{text-decoration:underline;text-decoration-thickness:2px;text-underline-offset:5px}#musica[aria-pressed=true]{color:var(--rayo)}
+.barra-menu{padding:0 0 0 8px}
+html:not(.pausa) .ic-sigue,.pausa .ic-pausa{display:none}
+/* La guirnalda cuelga de la barra y se recoge al bajar, para no estorbar la lectura. */
+.guirnalda{position:absolute;left:0;right:0;top:100%;height:60px;overflow:hidden;pointer-events:none;transition:transform .3s cubic-bezier(.16,1,.3,1);transform-origin:0 0}
+.bajo .guirnalda{transform:translateY(-100%);visibility:hidden;transition:transform .22s ease-in,visibility 0s .22s}
+.barra::before{content:"";position:absolute;inset:0;background:var(--noche);z-index:-1}
+.guirnalda{z-index:-2}
+.foco-vidrio{fill:var(--vidrio,#7F9BB5)}.foco-casquillo{fill:var(--casquillo,#8B9099)}.foco-brillo{opacity:var(--brillo,1)}
+.cable-g,.cable path{fill:none;stroke:var(--sombra-nieve);stroke-width:2}
+/* La guirnalda va siempre encendida, un foco Oro y uno Hielo; la clase "cambio" los intercambia de golpe. */
+.guirnalda g{--casquillo:var(--marmol)}
+.guirnalda g:nth-of-type(odd),.guirnalda.cambio g:nth-of-type(even){--vidrio:var(--oro)}
+.guirnalda g:nth-of-type(even),.guirnalda.cambio g:nth-of-type(odd){--vidrio:var(--hielo)}
+.foco{--brillo:.3;--vidrio:#3D4F66;--casquillo:var(--piedra)}
+.foco[aria-pressed=true]{--brillo:1;--vidrio:var(--rayo);--casquillo:var(--marmol)}
+
+/* ===== Portada: la cuesta ===== */
+.portada{position:relative;min-height:calc(100svh - var(--barra));display:flex;flex-direction:column}
+.escena{position:absolute;inset:0;z-index:0;overflow:hidden;container-type:size}
+.capa{position:absolute;inset:-1px 0 0}.capa-1 img{width:100%;height:100%;object-fit:cover;object-position:50% 100%}
+/* Los volcanes miden según el ancho, igual que la ladera: así el Fuego siempre sale entre el buscador y Zeus. */
+.capa-2 svg,.capa-3 img{position:absolute;bottom:3cqw;left:-33.5cqw;width:164cqw;max-width:none;height:auto;aspect-ratio:16/9}
+/* La ladera mantiene su proporción y va anclada abajo; los personajes y los productos se colocan en sus coordenadas. */
+.ladera{position:absolute;left:0;bottom:8cqw;width:100cqw;aspect-ratio:4/5}
+.ladera::after{content:"";position:absolute;left:0;right:0;top:calc(100% - 1px);height:9cqw;background:var(--nieve)}
+.ladera .enterrados{position:relative;z-index:1;height:100%}
+.ladera-nieve,.ladera-nieve img{position:absolute;inset:0;width:100%;height:100%}
+.escudo-temporada{position:absolute;top:48px;right:calc(var(--margen) - 8px);width:37cqw;height:auto}
+.perso{position:absolute;padding:0;border:0;background:none;cursor:pointer}
+.perso svg{width:100%;height:auto;overflow:visible}
+.ladera .perso{left:calc(var(--px)*1%);bottom:calc(var(--py)*1%);rotate:calc(var(--pr)*1deg);transform-origin:50% 100%;translate:-50% 0}
+.ladera .perso-zeus{width:48%}.ladera .perso-reno{width:20.8%}
+.portada-texto{padding:34px var(--margen) 66vw}
+/* El bloque de texto queda encima de la escena: solo atrapa toques donde hay algo escrito. */
+.portada-texto{pointer-events:none}.portada-texto>*{pointer-events:auto;width:fit-content}.portada-texto>.buscar{width:auto}
+.enterrados{pointer-events:none}.enterrados button{pointer-events:auto}
+.portada h1{text-transform:uppercase;font-size:clamp(2.125rem,12vw,4.4rem);line-height:1.05;text-wrap:wrap}
+.renglon{display:block}
+.portada-texto>p{margin-top:12px;max-width:42ch;color:var(--texto-noche)}
+.buscar label{display:block;margin-bottom:6px;font-weight:600}
+.buscar div{display:flex}
+.buscar input{flex:1;min-width:0;height:54px;padding:0 14px;border:0;border-radius:0;background:var(--marmol);color:var(--noche);text-overflow:ellipsis}
+.buscar input::placeholder{color:var(--texto-nieve-2);opacity:1}
+.buscar button{height:54px;padding:0 20px;border:0;background:var(--oro);color:var(--noche);font-weight:600}
+.buscar button:hover{background:var(--rayo)}
+.portada .buscar{margin-top:14px;max-width:560px}
+.portada .boton-linea{margin-top:14px}
+/* En celular y en ventanas bajas la etiqueta del buscador queda solo para lector de pantalla: el alto es para Zeus. */
+@media(max-width:759px),(max-height:760px){.portada .buscar label{position:absolute;width:1px;height:1px;margin:0;overflow:hidden;clip-path:inset(50%);white-space:nowrap}}
+@media(max-width:759px){.temporada .portada .boton-linea{display:none}}
+.enterrados li{position:absolute;left:calc(var(--ex)*1%);bottom:calc(var(--ey)*1%);width:calc(var(--ew)*1%);rotate:var(--er,0deg)}
+.enterrados li:nth-child(1){z-index:4}.enterrados li:nth-child(2){z-index:3}.enterrados li:nth-child(3){z-index:2}.enterrados li:nth-child(4){z-index:1}
+.enterrados button{position:relative;display:block;width:100%;padding:0;border:0;background:none}
+.enterrados span{display:block;overflow:hidden}
+.enterrados img{width:100%;height:auto;margin-bottom:-14%}
+/* El montón que les tapa el pie: nieve clara, para que los envases negros recorten. */
+.enterrados button::before{content:"";position:absolute;left:-15%;right:-15%;bottom:-7%;height:27%;z-index:1;background:var(--monton-1) 0 0/100% 100%}
+.enterrados li:nth-child(even) button::before{background-image:var(--monton-2)}
+/* El precio es una banderita clavada en la tapa. */
+.enterrados b{position:absolute;z-index:2;left:50%;bottom:calc(100% - .6em);translate:-50% 0;padding:3px 9px 4px;background:var(--noche);color:var(--oro);font:400 1rem/1.15 var(--titulo);white-space:nowrap}
+.enterrados button:hover b{background:var(--tormenta);color:var(--rayo)}
+
+/* Portada sin temporada: el escudo oficial y la foto del coach, sin escena. */
+.portada-sobria{display:grid;grid-template-columns:44% 1fr;align-items:center;gap:16px;margin-top:24px}
+.sobria-coach{order:2;width:100%;height:auto;aspect-ratio:1;object-fit:cover;object-position:50% 22%}.sobria-escudo{width:100%;padding-left:var(--margen);height:auto}
+html:not(.temporada) .portada{min-height:0}html:not(.temporada) .portada-texto{padding-block:24px 0}
+
+/* ===== Cinta de marcas: los logos van sobre la nieve de la ladera ===== */
+.marcas{background:var(--nieve);color:var(--noche);position:relative}
+/* Canto de la nieve: donde termina un manto claro y vuelve la noche. */
+.marcas::after,.persecucion::after,.presupuesto::after{content:"";position:absolute;left:0;right:0;top:calc(100% - 1px);height:20px;z-index:2;background:var(--canto-1) 0 0/420px 100%;pointer-events:none}
+/* En temporada el canto es el dibujo con carámbanos. */
+.temporada :is(.marcas,.persecucion,.presupuesto)::after{top:calc(100% - 33px);height:56px;background:url(enero/borde-nieve-2.svg) 0 0/1240px 100%}
+.temporada .presupuesto::after{background:url(enero/borde-nieve-1.svg) 0 0/1240px 100%}
+.temporada .pedir-datos::after{content:"";position:absolute;left:0;right:0;top:calc(100% - 39px);height:56px;background:url(enero/borde-nieve-3.svg) 0 0/1440px 100%;pointer-events:none}
+.cinta{overflow-x:auto;scrollbar-width:none}.cinta::-webkit-scrollbar{display:none}
+.cinta ul{display:flex;width:max-content}
+.cinta button{display:flex;align-items:center;justify-content:center;height:92px;padding:0 clamp(18px,2.6vw,38px);border:0;background:none;outline-offset:-6px}
+.cinta img{height:auto;width:auto;max-height:46px;max-width:140px}
+.cinta span{font:700 1.625rem/1 var(--etiqueta);white-space:nowrap}
+.cinta button:hover,.cinta [aria-pressed=true]{background:var(--hielo)}
+
+/* ===== ¿Por dónde empiezas? =====
+   Amanecer dorado. Cada objetivo es un envase real medio hundido en la nieve; la etiqueta dice cuántos productos hay. */
+/* La persecución: titular a la izquierda y video vertical al borde derecho; en celular el video llena la pantalla. */
+.persecucion{--alto:min(860px,calc(100svh - var(--barra)));position:relative;display:grid;grid-template-columns:1fr auto;background:var(--noche);color:var(--texto-noche)}
+main>.persecucion>h2{align-self:end;padding:0 24px 84px var(--margen);font-size:clamp(3rem,min(7.6vw,15svh),8.25rem);line-height:1.04}
+.persecucion h2 span{display:block}.persecucion h2 span:last-child{color:var(--rayo)}
+main>.persecucion>video{z-index:0;display:block;height:var(--alto);width:auto;aspect-ratio:720/1272;object-fit:cover}
+@media(min-width:760px) and (max-width:1099px){main>.persecucion>h2{font-size:clamp(2.75rem,6.6vw,4.5rem)}.persecucion{--alto:min(760px,72vw,calc(100svh - var(--barra)))}}
+@media(max-width:759px){.persecucion{display:block}main>.persecucion>video{width:100%}main>.persecucion>h2{position:absolute;inset:auto 0 0;z-index:1;padding:120px var(--margen) 96px;font-size:clamp(2.75rem,14.5vw,4.5rem);background:linear-gradient(#0B122000,#0B1220E6 60%)}}
+
+.empezar{position:relative;padding:58px 0 0;background:var(--hielo);color:var(--texto-nieve)}
+.temporada .empezar{background:var(--oro)}
+.empezar h2{padding:0 var(--margen);color:var(--noche)}
+.discos{--alto:clamp(112px,13vw,216px);display:grid;grid-template-columns:repeat(4,1fr);margin-top:20px;overflow-x:clip}
+.discos a{position:relative;display:flex;flex-direction:column;align-items:center;height:100%;text-decoration:none;text-align:center;outline-offset:-6px}
+.disco{position:relative;display:flex;justify-content:center;align-items:flex-end;width:100%;height:var(--alto)}
+.disco img{height:100%;width:auto;max-width:88%;object-fit:contain;object-position:50% 100%;transform-origin:50% 100%;rotate:var(--g,0deg);margin-bottom:-6px}
+.discos li:nth-child(odd){--g:-3deg}.discos li:nth-child(3n+2){--g:2.5deg}
+.discos li:nth-child(2) .disco img,.discos li:nth-child(6) .disco img{height:92%}.discos li:nth-child(5) .disco img,.discos li:nth-child(7) .disco img{height:86%}
+.disco-c{position:absolute;bottom:-22%;width:min(94%,var(--alto));aspect-ratio:1}
+.disco svg{width:100%;height:auto;overflow:visible}
+.disco-t{position:relative;flex:1;width:100%;padding:0 6px 22px;background:var(--nieve);font:700 clamp(1.0625rem,1.75vw,1.5rem)/1.1 var(--etiqueta);text-wrap:balance}
+.disco-t b{display:table;margin:2px auto 10px;padding:3px 10px 5px;background:var(--noche);color:var(--oro);font:400 clamp(1.125rem,1.9vw,1.75rem)/1.1 var(--titulo);rotate:-3deg}
+.discos li:nth-child(even) .disco-t b{rotate:2.5deg}
+.disco-t::before{content:"";position:absolute;left:-.5px;right:-.5px;bottom:calc(100% - 3px);height:calc(var(--alto)*.2);background:var(--cresta-1) 0 0/100% 100%}
+.discos li:nth-child(3n+2) .disco-t::before{background-image:var(--cresta-2)}.discos li:nth-child(3n) .disco-t::before{background-image:var(--cresta-3)}
+.disco-1{fill:var(--noche)}.disco-2{fill:var(--piedra)}.disco-3{fill:var(--marmol)}.disco-4{fill:var(--tormenta)}.disco-5{fill:var(--sombra-nieve)}.disco-6{fill:var(--bronce)}
+.discos a:hover .disco-t span,.discos [aria-current] .disco-t span{text-decoration:underline;text-decoration-thickness:3px;text-underline-offset:4px}
+.discos a:hover .disco>*{translate:0 -5px;transition:translate .2s ease-out}
+.discos [aria-current] .disco-t b{background:var(--oro);color:var(--noche)}
+/* Los volcanes de la portada, a lo lejos: detrás de los envases y a la derecha del titular. */
+@media(min-width:760px){.temporada .empezar::before{content:"";position:absolute;right:0;left:0;top:70px;height:calc(clamp(112px,13vw,216px) + 60px);z-index:0;background:url(enero/volcan-agua.svg) 96% 100%/44% auto no-repeat,url(enero/volcan-acatenango.svg) 58% 100%/30% auto no-repeat}}
+/* En celular van en dos filas: la nieve de la primera termina quebrada, no en línea recta. */
+@media(max-width:759px){.discos{row-gap:18px}.discos li:nth-child(-n+4) .disco-t::after{content:"";position:absolute;left:-.5px;right:-.5px;top:calc(100% - 1px);height:13px;background:var(--nieve);clip-path:polygon(0 0,100% 0,100% 45%,82% 90%,61% 40%,38% 100%,17% 35%,0 45%)}}
+.presupuesto{padding:22px var(--margen) 34px;background:var(--nieve)}
+.presupuesto h3{font:700 1.5rem/1.2 var(--etiqueta)}
+.presupuesto ul{display:grid}
+.presupuesto a{display:flex;align-items:baseline;justify-content:space-between;gap:14px;padding:8px 0 10px;text-decoration:none}.presupuesto li+li a{border-top:2px solid var(--noche)}
+.presupuesto b{font:400 clamp(1.75rem,3.6vw,3.25rem)/1.15 var(--titulo);white-space:nowrap}
+.presupuesto a:hover b,.presupuesto [aria-current] b{text-decoration:underline;text-decoration-thickness:4px;text-underline-offset:6px}
+
+/* ===== Tienda: bancos de nieve sobre la noche ===== */
+.tienda{padding:72px 0 56px}
+.tienda-cab{display:flex;flex-wrap:wrap;align-items:center;gap:0 16px;padding:0 var(--margen)}
+.tienda-cab h2{flex:1;min-width:0;overflow-wrap:anywhere}
+.tienda-cab p{flex-basis:100%;display:flex;flex-wrap:wrap;align-items:center;gap:0 20px;min-height:34px;color:var(--texto-noche-2)}
+.filtrar{margin-left:auto;align-self:center;flex:none;gap:8px;min-height:44px;padding:6px 16px}
+.filtrar b{min-width:22px;background:var(--oro);color:var(--noche)}
+.filtros{display:none;grid-template-columns:1fr 1fr;gap:12px;padding:10px var(--margen) 12px}.filtros.abierto{display:grid}
+.filtros .buscar{grid-column:1/-1}
+.selector label{display:block;margin-bottom:6px;font-weight:600}
+.selector select,#datos-pedido>input{width:100%;height:50px;padding:0 10px;border:1px solid var(--borde-campo);border-radius:0;background:var(--tormenta);color:var(--marmol)}
+.buscar-tienda input,.buscar-tienda button{height:50px}
+.condiciones{padding:4px var(--margen) 10px;color:var(--texto-noche-2);font-size:1rem;line-height:1.4}
+/* Alto apartado mientras tienda.js llena la tienda: así las fotos de más abajo no se descargan antes de tiempo. */
+.anaquel:not([data-listo]):empty{min-height:5000px}@media(scripting:none){.anaquel:not([data-listo]):empty{min-height:0}}
+.anaquel h3{padding:20px var(--margen) 0;font:700 clamp(1.75rem,2.6vw,2.25rem)/1.2 var(--etiqueta)}
+.ver-cat{padding:4px var(--margen) 26px}
+/* Cada fila es un banco de nieve de borde a borde. Las fotos traen fondo blanco: se multiplican sobre la nieve y el envase queda parado en ella. */
+.fila{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));overflow-x:clip;margin-top:14px}
+.prod{position:relative;display:flex;flex-direction:column;min-width:0}
+.prod-foto{position:relative;display:block;width:100%;margin-top:30px;padding:0 14px 18px;border:0;background:var(--nieve);outline-offset:-7px;--foco:var(--noche)}
+.prod-foto::before,.prod-foto::after{content:"";position:absolute;left:-.5px;right:-.5px;pointer-events:none}
+.prod-foto::before{bottom:calc(100% - 9px);height:38px;background:var(--cresta-1) 0 0/100% 100%}
+.prod-foto::after{top:calc(100% - 1px);height:20px;background:var(--canto-1) 0 0/100% 100%}
+.prod:nth-child(3n+2) .prod-foto::before{background-image:var(--cresta-2)}.prod:nth-child(3n) .prod-foto::before{background-image:var(--cresta-3)}
+.prod:nth-child(even) .prod-foto::after{background-image:var(--canto-2)}
+.prod-foto img{position:relative;z-index:1;width:88%;margin-left:-7%;height:auto;aspect-ratio:1/.98;object-fit:contain;object-position:50% 100%;mix-blend-mode:multiply}
+/* La nieve sigue hasta el borde de la pantalla aunque la última fila no se llene. */
+.fila{--cols:2}
+.prod:last-child .prod-foto{box-shadow:calc(100vw/var(--cols)) 0 var(--nieve),calc(200vw/var(--cols)) 0 var(--nieve),calc(300vw/var(--cols)) 0 var(--nieve),calc(400vw/var(--cols)) 0 var(--nieve)}
+.prod:last-child .prod-foto:is(*)::before,.prod:last-child .prod-foto:is(*)::after{right:calc(var(--cols)*-100%);background-size:calc(100%/(var(--cols) + 1)) 100%;background-repeat:repeat-x}
+.prod-texto{flex:1;display:flex;flex-direction:column;padding:16px 12px 28px}
+.prod:nth-child(odd) .prod-texto{padding-left:var(--margen)}.prod:nth-child(even) .prod-texto{padding-right:var(--margen)}
+.prod-compra{display:flex;align-items:center;min-height:46px;margin-top:auto;padding-top:12px}
+/* El precio es una etiqueta colgada junto al envase, igual que en las piezas de redes. */
+.precio{position:relative;z-index:3;align-self:flex-end;margin:-58px 12px 16px 0;padding:6px 11px 8px;background:var(--noche);font:400 1.625rem/1.1 var(--titulo);color:var(--oro);white-space:nowrap;rotate:-3deg;pointer-events:none}
+.precio::before{content:"";position:absolute;left:50%;top:4px;width:6px;height:6px;margin-left:-3px;border-radius:50%;background:var(--nieve)}
+.prod:nth-child(even) .precio{rotate:2.5deg}
+.prod-texto h4{font:700 1.375rem/1.12 var(--etiqueta);overflow-wrap:anywhere}
+.prod-texto p:not(.precio){margin-top:3px;color:var(--texto-noche-2);font-size:1rem;line-height:1.35}
+.prod-texto .serv:not(.precio){color:var(--marmol)}
+.prod-texto .ref:not(.precio){color:var(--hielo);font-size:.9375rem}
+.cant .pasos{display:none;align-items:center}.cant.con .pasos{display:flex}.cant.con .agregar{display:none}
+.cant button{min-width:44px;height:44px;padding:0;border:0;font-weight:600;background:var(--oro);color:var(--noche)}
+.cant button:hover{background:var(--rayo)}
+.cant i{font-style:normal;font-size:1.5rem;line-height:1}
+.agregar i{display:none}.cant .agregar{padding:0 18px}
+.pasos b{min-width:22px;text-align:center}
+.prod-compra .pasos button{background:none;color:inherit;border:1px solid var(--piedra);font-size:1.25rem}.prod-compra .pasos button:hover{color:var(--rayo)}
+.mas,.vacio{padding:24px var(--margen);display:flex;flex-direction:column;align-items:flex-start;gap:12px}
+
+/* ===== Enciende tu enero ===== */
+.focos{position:relative;padding:56px 0 calc(62vw + 40px);overflow-x:clip}
+/* El volcán de Fuego al pie de los hilos y la ladera que cierra la noche. */
+.focos::before,.focos::after{content:"";position:absolute;left:0;right:0;bottom:0;z-index:0;pointer-events:none}
+.focos::before{height:84vw;background:url(enero/capa-2-fuego.svg) 62% 100%/150vw auto no-repeat,url(enero/capa-3-volcanes.svg) 62% 100%/150vw auto no-repeat}
+.focos::after{height:34vw;background:url(enero/capa-4-ladera.svg) 50% 100%/150vw auto no-repeat}
+.focos-texto{padding:0 var(--margen)}
+.focos-texto p{margin-top:12px;max-width:46ch}
+.focos-cuenta{font:700 1.5rem/1.2 var(--etiqueta);min-height:2.4em}
+.tendido{margin-top:12px;padding:0 6px}
+.semana,.hilo{display:grid;grid-template-columns:repeat(7,1fr)}
+.semana span{text-align:center;color:var(--texto-noche-2)}
+.hilo{position:relative;height:112px}
+.cable{position:absolute;left:-6px;top:0;width:calc(100% + 12px);height:60px}
+.cable path{vector-effect:non-scaling-stroke;stroke-width:2.5}
+.foco{-webkit-tap-highlight-color:transparent;grid-column:var(--col);grid-row:1;position:relative;justify-self:center;width:48px;height:76px;margin-top:calc(var(--cae) + 0px);padding:0;border:0;background:none;rotate:var(--gira);transform-origin:50% 0;outline-offset:0}
+.foco-d{width:100%;height:72px;overflow:visible}
+.foco b{position:absolute;left:0;right:0;top:36px;font:700 1.3125rem/1 var(--etiqueta);color:var(--marmol);text-align:center}
+.foco[aria-pressed=true] b{color:var(--noche)}
+.foco[aria-disabled]{cursor:default;--brillo:0;--vidrio:#223046}
+.foco[aria-disabled][aria-pressed=true]{--brillo:1;--vidrio:var(--rayo)}
+.foco.es-hoy::after{content:"hoy";position:absolute;left:50%;top:100%;translate:-50% -4px;padding:0 6px 1px;background:var(--marmol);color:var(--noche);font:700 1rem/1.15 var(--etiqueta)}
+/* Solo con ratón: en pantalla táctil el :hover se queda pegado y el foco recién encendido se ve apagado. */
+@media(hover:hover){.foco:not([aria-disabled]):hover{--vidrio:#5B7492}.foco[aria-pressed=true]:not([aria-disabled]):hover{--vidrio:var(--oro)}}
+/* Rayitas de tinta alrededor del foco encendido, en vez de resplandor. */
+.foco::before{content:"";position:absolute;left:50%;top:50%;width:86px;height:86px;translate:-50% -44%;background:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 86 86'%3E%3Cpath stroke='%23F2CF6B' stroke-width='2.6' d='m9 47-7 2m8 13-6 5m18 7-4 7m21-3v7m18-11 5 6m6-19 7 4M77 45h8'/%3E%3C/svg%3E") 50%/100% no-repeat;opacity:0;pointer-events:none}
+.foco[aria-pressed=true]::before{opacity:1}
+.foco.salta{animation:salta .5s ease-out}
+@keyframes salta{0%{transform:none}35%{transform:rotate(9deg)}65%{transform:rotate(-5deg)}100%{transform:none}}
+
+/* ===== Coach ===== cielo de hielo; el recorte se para en la nieve de la sección siguiente. */
+.coach{position:relative;overflow:hidden;background:var(--hielo);color:var(--noche);--foco:var(--noche)}
+.temporada .coach{overflow:visible;overflow-x:clip}
+.temporada .coach-foto{background:url(enero/volcan-agua.svg) 50% 100%/150% auto no-repeat}
+/* Cierre de la ladera de arriba. La misma nieve separa la tienda de Cómo pedir. */
+.temporada .coach::before,.temporada .pedir::after{content:"";position:absolute;left:0;right:0;top:-20px;height:56px;z-index:2;background:url(enero/borde-nieve-1.svg) 0 0/1240px 100%;pointer-events:none}
+.coach-foto{height:min(118vw,640px);overflow:hidden;margin:0 auto;padding-top:34px}
+.coach-foto img{width:min(88vw,480px);height:auto;margin:0 auto}
+.coach-texto{padding:28px var(--margen) 20px;background:var(--nieve)}
+.temporada .coach-texto::before{content:"";position:absolute;left:0;right:0;bottom:calc(100% - 2px);height:40px;background:var(--cresta-1) 0 0/100% 100%}
+.coach h2{max-width:6.4em;font-size:clamp(2.125rem,11.4vw,4.25rem);text-transform:uppercase;line-height:1.02;text-wrap:wrap}
+.coach-lead{margin:16px 0 22px;max-width:44ch;font-size:1.1875rem}
+.coach .boton{background:var(--noche);border-color:var(--noche);color:var(--oro)}.coach .boton:hover{background:var(--tormenta);color:var(--rayo)}
+.coach h3{font:700 1.5rem/1.2 var(--etiqueta)}
+.coach-hechos{display:grid;gap:24px;margin-top:36px}.coach-hechos p{max-width:44ch}
+.coach-hechos a{display:inline-flex;align-items:center;min-height:44px;font-weight:600}
+
+/* ===== Así cerramos 2026: página de álbum, con esquineros, sobre un banco de nieve ===== */
+.cierre{position:relative;padding:34px var(--margen) 64px;background:var(--nieve);color:var(--texto-nieve)}
+.cierre::before,.cierre::after{content:"";position:absolute;left:0;right:0;z-index:2;pointer-events:none}
+.cierre::before{bottom:calc(100% - 2px);height:44px;background:var(--cresta-2) 0 0/50.1% 100% no-repeat,var(--cresta-3) 100% 0/50.1% 100% no-repeat}
+@media(max-width:759px){.cierre::before{display:none}}
+.cierre::after{top:calc(100% - 33px);height:56px;background:url(enero/borde-nieve-2.svg) -420px 0/1240px 100%}
+.album{display:grid;grid-template-columns:1fr 1fr;gap:34px 22px}
+.hoja{display:contents}
+.album h2,.foto-mr-mutant,.foto-donacion-mesa,.foto-mr-mutant-tarima{grid-column:1/-1}
+.album h2{font-size:clamp(3.5rem,6.6vw,6rem);line-height:1;text-transform:uppercase;text-wrap:wrap}
+.foto-trofeo{order:1}.foto-medalla{order:2;margin-top:56px}.foto-donacion-mesa{order:3}.foto-pedido-jutiapa{order:4}.foto-homenaje-josefina{order:5;margin-top:56px}.foto-mr-mutant-tarima{order:6}
+.foto{width:100%;max-width:var(--max)}
+.marco{position:relative;display:block}
+.marco img{width:100%;height:auto}
+.marco::after{content:"";position:absolute;inset:-6px;pointer-events:none;
+  background:var(--esq-1) 0 0,var(--esq-2) 100% 0,var(--esq-3) 0 100%,var(--esq-4) 100% 100%;background-size:26px 26px;background-repeat:no-repeat}
+.foto figcaption{padding-top:14px}
+.foto h3{font:700 1.5rem/1.1 var(--etiqueta)}
+.foto p{margin-top:4px;max-width:38ch;color:var(--texto-nieve-2);line-height:1.4;overflow-wrap:anywhere;text-wrap:balance}
+
+/* ===== Cómo pedir: gradas talladas en la nieve ===== */
+.pedir{position:relative;background:var(--hielo);color:var(--texto-nieve);padding-top:56px;--foco:var(--noche)}.temporada .pedir{padding-top:72px;background:var(--oro)}
+.temporada .gradas li:first-child::after{content:"";position:absolute;display:block;width:92px;height:99px;right:18px;left:auto;top:auto;bottom:calc(100% + 5px);background:url(enero/reno-a.svg) 50% 100%/contain no-repeat}
+@media(min-width:760px){.temporada .pedir::before{content:"";position:absolute;left:0;right:0;top:0;height:380px;z-index:0;background:url(enero/volcan-agua.svg) 34% 100%/46% auto no-repeat}.temporada .gradas li:first-child::after{width:130px;height:140px;right:40px}}
+.pedir h2{padding:0 var(--margen) 22px;color:var(--noche)}
+
+.gradas{counter-reset:p}
+.gradas li{counter-increment:p;position:relative;padding:22px var(--margen) 30px calc(var(--margen) + 64px);background:var(--nieve);border-top:9px solid var(--hielo)}
+.gradas li::before{content:counter(p);position:absolute;left:var(--margen);top:14px;font:400 3.75rem/1 var(--titulo);color:var(--texto-nieve-2)}
+.gradas li+li::after{content:"";position:absolute;left:0;top:0;width:9px;height:70px;background:var(--sombra-nieve);display:none}
+.gradas h3,.pedir dt{font:700 1.625rem/1.15 var(--etiqueta)}
+.gradas p{margin-top:4px;max-width:40ch}
+.pedir-datos{background:var(--nieve);padding:14px var(--margen) 64px}
+.pedir dl{display:grid;gap:18px}.pedir dd{margin-top:2px;max-width:46ch}
+.pedir-pdf{margin-top:22px}.pedir-pdf a{font-weight:600}
+
+/* ===== Pie: la cima ===== */
+.pie{background:var(--noche)}
+.cima svg{width:min(100%,560px);height:auto;margin:0 auto}
+/* En celular Zeus queda al final: la cima se apoya en la nieve del borde de la pantalla. */
+.temporada .pie{display:flex;flex-direction:column-reverse}.temporada .pie-cuerpo{padding-bottom:20px}
+.pie-cuerpo{display:grid;gap:32px;padding:44px var(--margen) 72px}
+.pie-logo{width:270px;height:auto}
+.pie h2{font:700 1.5rem/1.2 var(--etiqueta);margin-bottom:6px}
+.pie li a{white-space:nowrap;display:inline-flex;align-items:center;min-height:44px}
+.pie-salud p{max-width:62ch;color:var(--texto-noche-2)}.pie-salud p+p{margin-top:12px}
+.pie-ajustes{display:flex;flex-wrap:wrap;gap:0 24px}
+.con-pedido .pie-cuerpo{padding-bottom:132px}
+
+.barra-pedido{position:fixed;z-index:9;left:12px;right:12px;bottom:12px;display:flex;align-items:center;justify-content:space-between;min-height:56px;padding:0 18px;border:3px solid var(--noche);background:var(--oro);color:var(--noche);font-weight:600}
+.barra-pedido:hover{background:var(--rayo)}
+/* En la portada la barra "Ver carrito" espera, en todos los anchos: el carrito ya está arriba. */
+.en-portada .barra-pedido{display:none}
+@media(max-width:759px){.en-portada.con-pedido .tren{bottom:4px}}
+.barra-pedido:not([hidden]){animation:sube-barra .2s cubic-bezier(.16,1,.3,1)}
+@keyframes sube-barra{from{translate:0 calc(100% + 24px)}}
+.barra-pedido b{font:400 1.375rem var(--titulo)}
+
+/* ===== Personajes ===== */
+.tren{--u:54px;position:fixed;left:0;bottom:4px;z-index:7;display:flex;align-items:flex-end;gap:calc(var(--u)*.1);transform:translateX(var(--x,0));transition:translate .32s ease-out,bottom .2s cubic-bezier(.16,1,.3,1),visibility 0s}
+.tren .perso{position:relative}
+.tren .perso-zeus{width:calc(var(--u)*1.9)}.tren .perso-reno{width:calc(var(--u)*.86)}
+.tren.atras .perso svg{scale:-1 1}.tren.atras{flex-direction:row-reverse}
+.tren.fuera{translate:0 calc(100% + 12px);visibility:hidden;transition:translate .28s ease-in,bottom .2s cubic-bezier(.16,1,.3,1),visibility 0s .28s}
+.con-pedido .tren{bottom:62px}
+@media(max-width:759px){.tren .perso-b{display:none}}
+.tren-quitar{align-self:center;width:44px;height:44px;margin:0 -6px;padding:0;border:0;background:none;order:5}
+.tren-quitar span{display:block;width:26px;height:26px;margin:auto;background:var(--noche);border:2px solid var(--piedra);color:var(--marmol);font-size:1.125rem;line-height:21px}.tren-quitar:hover span{border-color:var(--marmol)}
+.globo{position:fixed;left:0;top:0;z-index:12;width:max-content;max-width:min(270px,calc(100vw - 20px));padding:10px 14px 12px;background:var(--marmol);color:var(--noche);font:700 1.25rem/1.15 var(--etiqueta);text-wrap:balance;pointer-events:none;opacity:0;visibility:hidden;box-shadow:0 0 0 3px var(--noche)}
+@media(max-width:759px){.globo{padding:8px 14px 10px;font-size:1.125rem}}
+.globo::before,.globo::after{content:"";position:absolute}
+.globo::before{left:calc(var(--pico,50%) - 29px);top:100%;width:54px;height:21px;background:var(--noche);clip-path:polygon(24px 0,100% 0,calc(var(--punta,30px) + 3px) 100%)}
+.globo::after{left:calc(var(--pico,50%) - 24px);top:calc(100% - 1px);width:44px;height:14px;background:var(--marmol);clip-path:polygon(24px 0,100% 0,var(--punta,30px) 100%)}
+/* Globo a un lado de la cabeza: el pico sale del costado. */
+.globo:is([data-lado=der],[data-lado=izq])::before{left:auto;right:100%;top:calc(var(--pico) - 15px);width:21px;height:31px;clip-path:polygon(100% 0,100% 100%,0 50%)}
+.globo:is([data-lado=der],[data-lado=izq])::after{left:auto;right:calc(100% - 1px);top:calc(var(--pico) - 10px);width:14px;height:20px;clip-path:polygon(100% 0,100% 100%,0 50%)}
+.globo[data-lado=izq]::before{right:auto;left:100%;clip-path:polygon(0 0,0 100%,100% 50%)}
+.globo[data-lado=izq]::after{right:auto;left:calc(100% - 1px);clip-path:polygon(0 0,0 100%,100% 50%)}
+.globo.ver{opacity:1;visibility:visible}
+
+/* Paso: cada pata gira desde su articulación (coordenadas del dibujo). Solo mientras avanzan. */
+.perso g{transform-box:view-box}
+.zt-pierna-a{transform-origin:67.5px 100px}.zt-pierna-b{transform-origin:78px 102px}.zt-capa{transform-origin:106px 52px}
+.perso-a .rn-pata-1{transform-origin:78px 81px}.perso-a .rn-pata-2{transform-origin:71px 87px}.perso-a .rn-pata-3{transform-origin:35px 78px}.perso-a .rn-pata-4{transform-origin:47px 87px}
+.perso-b .rn-pata-1{transform-origin:79px 78px}.perso-b .rn-pata-2{transform-origin:87px 85px}.perso-b .rn-pata-3{transform-origin:38px 73px}.perso-b .rn-pata-4{transform-origin:36px 84px}
+.rn-cabeza{transform-origin:83px 71px}
+.anda :is(.zt-pierna-a,.rn-pata-1,.rn-pata-4){animation:paso .42s ease-in-out infinite alternate}
+.anda :is(.zt-pierna-b,.rn-pata-2,.rn-pata-3){animation:paso .42s ease-in-out infinite alternate-reverse}
+.anda .zt-capa{animation:capa .3s ease-in-out infinite alternate}
+.anda .rn-cabeza{animation:cabeza .42s ease-in-out infinite alternate}
+@keyframes paso{from{transform:rotate(-10deg)}to{transform:rotate(9deg)}}
+@keyframes capa{from{transform:rotate(-2deg)}to{transform:rotate(3deg)}}
+@keyframes cabeza{from{transform:rotate(-1.5deg)}to{transform:rotate(3deg)}}
+.brinca svg{animation:brinca .42s cubic-bezier(.3,1.4,.6,1)}
+@keyframes brinca{40%{translate:0 -9%}}
+/* El Fuego tiembla en tres poses, como dibujo cuadro por cuadro. */
+.cl2-erupcion{transform-box:fill-box;transform-origin:50% 100%;transform:scale(var(--fuego,1))}
+.viva .cl2-erupcion{animation:erupcion 1.1s steps(1) infinite}
+html.pausa :is(.escena,.tren) *,html.pausa :is(.foco.salta,.barra-pedido,dialog),html.pausa dialog::backdrop{animation:none!important}
+html.pausa :is(.tren,.guirnalda,.foco){transition:none!important}
+html:has(dialog[open]) .cl2-erupcion{animation-play-state:paused}
+@keyframes erupcion{0%{transform:scale(var(--fuego,1))}34%{transform:scale(calc(var(--fuego,1)*1.03),calc(var(--fuego,1)*1.045))}67%{transform:scale(calc(var(--fuego,1)*.985),calc(var(--fuego,1)*.97))}}
+
+/* ===== Ventanas ===== */
+dialog{border:0;padding:0;color:var(--noche);background:var(--marmol);max-width:none;max-height:none}
+dialog::backdrop{background:var(--velo)}
+/* Entrada corta; al cerrar, de una vez. "seguido" = viene de otra ventana y el velo ya estaba. */
+dialog[open]{animation:ventana .18s cubic-bezier(.16,1,.3,1)}
+dialog[open]::backdrop{animation:velo .15s ease-out}
+dialog.seguido::backdrop{animation:none}
+@keyframes ventana{from{opacity:0;translate:0 12px}}
+@keyframes velo{from{opacity:0}}
+.cerrar{width:44px;height:44px;padding:0;border:0;background:none;font-size:1.875rem;line-height:1}
+dialog .boton-linea:hover{background:var(--noche);border-color:var(--noche);color:var(--marmol)}
+/* Menú: un banco de nieve que cae desde la barra. */
+#d-menu{margin:0;width:100%;max-width:100%;max-height:100dvh;overflow-y:auto;background:none}
+.dm-cab{display:flex;align-items:center;justify-content:space-between;min-height:var(--barra);padding:0 calc(var(--margen) - 10px) 0 var(--margen);background:var(--noche);color:var(--marmol);--foco:var(--rayo)}
+.dm-cab h2{font-size:1.875rem}
+#d-menu nav,.dm-ajustes{padding:10px var(--margen);background:var(--nieve)}
+#d-menu nav a{display:flex;align-items:center;min-height:54px;font:400 1.875rem/1.1 var(--titulo);text-decoration:none}
+#d-menu nav a:hover{text-decoration:underline;text-decoration-thickness:4px;text-underline-offset:6px}
+.dm-ajustes{position:relative;display:flex;flex-wrap:wrap;gap:0 28px;margin-bottom:18px;padding-top:0}
+.dm-ajustes::after{content:"";position:absolute;left:0;right:0;top:calc(100% - 39px);height:56px;background:url(enero/borde-nieve-3.svg) 0 0/1240px 100%;pointer-events:none}
+.dm-ajustes button{position:relative;z-index:1;display:flex;align-items:center;gap:10px;min-height:48px;padding:0;border:0;background:none;font-weight:600}
+#d-carrito{margin:0 0 0 auto;width:min(470px,100%);height:100dvh}
+#d-carrito[open]{display:flex;flex-direction:column}
+.dc-cab{display:flex;align-items:center;justify-content:space-between;padding:12px 12px 12px 20px;background:var(--noche);color:var(--marmol)}
+.dc-cab h2{font-size:1.875rem}
+.dc-cuerpo{flex:1;overflow-y:auto;padding:4px 20px 20px}
+.linea{display:grid;grid-template-columns:64px 1fr auto;gap:2px 12px;padding:14px 0;border-bottom:1px solid var(--linea-nieve)}
+.linea img{grid-row:1/3;width:64px;height:64px;object-fit:contain;mix-blend-mode:multiply}
+.linea b{line-height:1.25;font-weight:600}.linea small{display:block;font-size:1rem;color:var(--texto-nieve-2);line-height:1.35}
+.linea>p{font-weight:600;text-align:right}
+.linea .cant{grid-column:2;margin-top:6px}
+.linea .quitar{grid-column:3;justify-self:end;align-self:end}
+.sabor{grid-column:1/-1;margin-top:12px;font-weight:600}
+.sabor input,#datos-pedido>input{font-weight:400}
+.sabor input{display:block;width:100%;height:44px;margin-top:4px;padding:0 10px;border:1px solid var(--texto-nieve-2);border-radius:0;background:#fff;color:var(--noche)}
+.linea .pasos button,.dp-cant .pasos button{background:none;color:var(--noche);border:1px solid var(--texto-nieve-2);font-size:1.25rem}.linea .pasos b,.dp-cant .pasos b{min-width:44px}
+#datos-pedido fieldset{margin-top:20px}#datos-pedido legend,.campo{font-weight:600;padding:0}
+#datos-pedido fieldset label{display:flex;align-items:center;gap:10px;min-height:44px}
+#datos-pedido input[type=radio]{width:20px;height:20px;accent-color:var(--noche);margin:0}
+#datos-pedido label:has(:disabled){color:var(--texto-nieve-2);text-decoration:line-through}
+#datos-pedido>input{background:#fff;color:var(--noche);border-color:var(--texto-nieve-2)}
+#nota-pago{padding:10px 12px;background:var(--hielo)}
+.campo{display:block;margin:16px 0 4px}
+.dc-otros{display:flex;flex-wrap:wrap;gap:4px 24px;margin-top:14px}
+.dc-pie{padding:12px 20px 16px;border-top:1px solid var(--linea-nieve)}
+#totales p{display:flex;justify-content:space-between}
+#totales .total{align-items:baseline;gap:12px;font-weight:600}#totales .total b{font:400 1.875rem var(--titulo);white-space:nowrap}#totales .envio{margin-bottom:8px;color:var(--texto-nieve-2)}
+.dc-aviso:not(:empty){display:flex;align-items:center;justify-content:space-between;gap:12px;padding:4px 20px;background:var(--noche);color:var(--marmol);font-weight:600;--foco:var(--rayo)}
+#enviado:not(:empty){display:grid;gap:8px}#enviado p{font-weight:600}
+.ticket-entrega{margin-top:12px}
+.dc-vacio{display:grid;justify-items:start;gap:12px;padding-top:24px}
+
+#d-producto{margin:auto;width:min(960px,calc(100% - 24px));max-height:calc(100dvh - 24px);overflow:auto}
+#d-producto .cerrar{position:absolute;right:4px;top:4px;z-index:1}
+.dp-foto{padding:28px 24px 0}.dp-foto img{width:100%;max-height:38vh;object-fit:contain;mix-blend-mode:multiply}
+.dp-texto{padding:16px 20px 24px}
+.dp-marca{color:var(--texto-nieve-2)}.dp-texto h2{font:700 2.125rem/1.05 var(--etiqueta);margin-bottom:4px;padding-right:32px}
+.dp-precio{font:400 2.5rem/1.2 var(--titulo);margin-top:8px;color:var(--bronce-nieve)}
+.dp-cant{margin-top:10px}
+.dp-cant .agregar{width:100%;height:50px}.dp-cant .agregar span{display:inline}.dp-cant .agregar i{display:none}
+.dp-ref{margin-top:12px;color:var(--bronce-nieve);font-weight:600}
+.dp-datos{margin:16px 0 8px}.dp-datos div{display:grid;grid-template-columns:88px 1fr;padding:7px 0;border-top:1px solid var(--linea-nieve);line-height:1.35}.dp-datos dt{font-weight:600}
+.dp-texto .enlace{display:flex}
+.dp-pasar{display:flex;justify-content:space-between;margin-top:4px;border-top:1px solid var(--linea-nieve)}
+
+#d-asesor{margin:auto;width:min(420px,calc(100% - 24px));padding:12px 20px 24px}
+.da-cab{display:flex;align-items:center;justify-content:space-between;gap:12px;margin:0 -10px 10px 0}.da-cab h2{font-size:1.875rem;line-height:1.1}
+#d-asesor .boton-wa{justify-content:space-between;gap:12px;min-height:58px}#d-asesor .boton-wa+.boton-wa{margin-top:10px}#d-asesor .boton-wa span{white-space:nowrap}
+#d-ticket{margin:auto;width:min(480px,calc(100% - 24px));max-height:calc(100dvh - 24px);overflow:auto;padding:24px 20px}
+#ticket h2{font-size:1.5rem;margin-bottom:8px}#ticket table{width:100%;margin-top:14px;border-collapse:collapse}
+#ticket td{padding:8px 0;border-top:1px solid var(--linea-nieve);vertical-align:top}#ticket td+td{text-align:right;padding-left:16px;font-weight:600}
+#ticket .total td{font:400 1.5rem/1.2 var(--titulo)}
+#ticket-aviso{min-height:28px;margin-top:8px}.dt-acciones{display:flex;flex-wrap:wrap;gap:8px 16px;margin-top:4px}
+
+@media(max-width:379px){.barra-lupa{display:none}}
+@media(max-width:389px){.precio{font-size:1.375rem;padding-inline:9px}.prod-compra .pasos b{min-width:16px}.prod-compra .pasos button{min-width:36px}.disco-t{padding-inline:2px;font-size:1rem}}
+@media(max-width:359px){.barra-logo img{width:108px}.precio{font-size:1.25rem}.pasos b{min-width:16px}.prod-compra .pasos button{min-width:36px}.disco-t{font-size:1rem}.foco{width:42px}.presupuesto b{font-size:1.5rem}}
+@media(min-width:600px){.renglon{display:inline}}
+@media(min-width:760px){
+  .presupuesto{display:grid;grid-template-columns:1fr 3.4fr;align-items:start;gap:0 24px}.presupuesto h3{padding-top:14px;max-width:8em}
+  .presupuesto ul{grid-template-columns:1fr 1.2fr 1fr}
+  .presupuesto a{display:block;height:100%;padding:8px 12px 0 20px}.presupuesto li:nth-child(n) a{border:0;border-left:3px solid var(--noche)}.presupuesto a span{display:block}
+}
+@media(min-width:760px){
+  :root{--barra:72px}
+  .barra{gap:14px}.barra-logo img{width:166px}.barra-carrito-t{display:inline}
+  .discos{grid-template-columns:repeat(8,1fr);margin-top:30px}
+  .portada-texto>p{font-size:1.1875rem}
+  .filtrar{display:none}.filtros,.filtros.abierto{display:grid;grid-template-columns:repeat(4,1fr);padding-block:14px 12px}.filtros .buscar{grid-column:1/-1}
+  .album{gap:40px 32px}.album .foto{grid-column:auto;margin-top:0}.album .foto-mr-mutant{grid-column:1/-1}.album .foto:nth-of-type(n){order:0}.album .foto-trofeo,.album .foto-pedido-jutiapa,.album .foto-homenaje-josefina{margin-top:0}
+  .escudo-temporada{top:50px;right:5cqw;width:31cqw}
+  .portada-texto{padding-top:60px}.portada .buscar{margin-top:18px}.portada h1{font-size:clamp(3.25rem,6.4vw,6.5rem);max-width:8em}
+  .enterrados b{font-size:1.375rem}
+  .fila{--cols:3;grid-template-columns:repeat(3,minmax(0,1fr))}.fila-4{--cols:4;grid-template-columns:repeat(4,minmax(0,1fr))}
+  .tienda-cab h2{flex:none}
+  .barra-pedido{left:auto;width:360px;right:var(--margen);bottom:22px}
+  .con-pedido .tren{bottom:4px}.tren{--u:84px}
+  .foco{width:66px;height:104px}.foco-d{height:99px}.foco b{top:50px;font-size:1.8125rem}.hilo{height:138px}
+  .gradas{display:grid;grid-template-columns:repeat(3,1fr);align-items:end}
+  .gradas li{padding:96px 24px 34px var(--margen)}.gradas li+li{padding-left:28px}.gradas li:last-child{padding-right:var(--margen)}
+  .gradas li::before{top:20px}.gradas li+li::after{display:block}.gradas li+li::before{left:28px}
+  .gradas li:nth-child(2){padding-bottom:104px}.gradas li:nth-child(3){padding-bottom:174px}
+  /* Las columnas de abajo arrancan donde arrancan las gradas. */
+  .pedir-datos{padding-inline:0}.pedir dl{grid-template-columns:repeat(3,1fr);gap:0}.pedir dl>div{padding:0 24px 0 var(--margen)}.pedir dl>div+div{padding-left:28px}.pedir dl>div:last-child{padding-right:var(--margen)}.pedir-pdf{padding-inline:var(--margen)}
+  #d-producto[open]{display:grid;grid-template-columns:1.1fr 1fr;align-items:center}
+  .dp-foto{padding:36px}.dp-foto img{max-height:70vh}.dp-texto{padding:48px 36px 32px 8px}
+  .pie-cuerpo{grid-template-columns:auto 1fr 2fr;gap:clamp(32px,6vw,96px)}
+  .temporada .pie{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.1fr);align-items:end;gap:0 clamp(24px,4vw,64px)}
+  .temporada .cima{padding:56px 0 6px}.temporada .cima svg{width:100%;max-width:640px;margin:0 0 0 auto}
+  .temporada .pie-cuerpo{grid-template-columns:1fr;gap:28px 40px;padding:72px var(--margen) 96px 0;align-self:center}.temporada .pie-salud{grid-column:1/-1}
+}
+/* La cuesta ancha solo en pantallas apaisadas; de pie se usa la ladera de celular. Misma condición en temporada.js y en el <source> de index.html. */
+@media(min-width:760px) and (min-aspect-ratio:1/1){
+  .capa-2 svg,.capa-3 img{bottom:calc(0px - var(--baja,0px));width:max(100cqw,177.78cqh);left:calc(.95*(100cqw - max(100cqw,177.78cqh)))}
+  /* La portada mide lo que mide la ventana. Solo en las muy bajas crece un poco, para que Zeus no se encime con el buscador. */
+  .temporada .portada{min-height:max(calc(100svh - var(--barra)),45vw)}
+  .ladera{left:calc(.95*(100cqw - max(100cqw,177.78cqh)));bottom:-1px;width:max(100cqw,177.78cqh);aspect-ratio:16/9}.ladera::after{display:none}
+  @media(max-height:760px){.portada-texto>p{font-size:1.0625rem}}
+  .portada-texto{padding-bottom:120px}.portada .buscar{max-width:clamp(336px,27vw,560px)}
+  .ladera .perso-zeus{width:28%}.ladera .perso-reno{width:11.5%}
+  .escudo-temporada{top:44px;right:8cqw;width:min(25cqw,37cqh)}
+}
+@media(min-width:760px) and (max-width:999px){
+  .disco-t{padding-inline:2px;font-size:1rem}
+  .fila-4 .precio{font-size:1.5rem}.fila-4 .prod-compra .pasos button{min-width:36px}.fila-4 .prod-compra .pasos b{min-width:16px}
+  /* Álbum en tableta: dos columnas que se reparten solas, sin huecos entre fotos acostadas y paradas. */
+  .album{display:block;columns:2;column-gap:32px}.album h2,.album .foto-mr-mutant{column-span:all}.album h2{margin-bottom:28px}
+  .album .foto{break-inside:avoid;padding-top:6px;margin:0 0 34px}
+  .fila .prod:nth-child(n) .prod-texto{padding-inline:14px}
+  .fila:not(.fila-4) .prod:nth-child(3n+1) .prod-texto,.fila-4 .prod:nth-child(4n+1) .prod-texto{padding-left:var(--margen)}
+  .fila:not(.fila-4) .prod:nth-child(3n) .prod-texto,.fila-4 .prod:nth-child(4n) .prod-texto{padding-right:var(--margen)}
+}
+@media(min-width:760px) and (max-aspect-ratio:1/1){.portada .buscar{max-width:54vw}}
+@media(min-width:760px){
+  .coach{display:grid;grid-template-columns:minmax(0,1.1fr) minmax(0,1fr);align-items:center;padding:0 0 0 var(--margen)}
+  .coach h2{font-size:clamp(3rem,5.8vw,6rem)}.coach-foto{order:2;position:relative;align-self:stretch;width:100%;height:auto;min-height:clamp(560px,62vw,900px)}.temporada .coach-foto{background:none}.coach-foto img{position:absolute;top:48px;left:50%;translate:-50% 0;width:min(100%,clamp(420px,46vw,680px))}.coach-texto{padding:72px 0 clamp(150px,19vw,280px);background:none}.temporada .coach-texto::before{display:none}
+  .temporada .coach{background:var(--hielo) url(enero/volcan-agua.svg) 100% 100%/62% auto no-repeat;background-image:url(enero/volcan-agua.svg),url(enero/volcan-acatenango.svg);background-position:112% 100%,6% 100%;background-size:min(62%,1200px) auto,min(34%,520px) auto}
+  .coach-lead,.coach .boton,.coach-hechos{max-width:480px}
+}
+@media(min-width:1000px){
+  .barra{gap:12px}.barra-logo img{width:158px}.barra-nav{display:flex;gap:16px;white-space:nowrap}.barra-lupa,.barra-menu{display:none}.barra-ancha{display:flex}
+  .filtros,.filtros.abierto{grid-template-columns:2fr 1.4fr 1.1fr 1.2fr 1.4fr}.filtros .buscar{grid-column:auto}
+  .fila{--cols:4;grid-template-columns:repeat(4,minmax(0,1fr))}
+  .prod-foto{padding:0 34px 20px}.prod-texto{padding:20px 20px 34px 24px}.precio{font-size:2.125rem;margin:-76px 22px 20px 0;padding:8px 14px 10px}
+  .fila .prod:nth-child(n) .prod-texto{padding-inline:24px 20px}.fila .prod:nth-child(4n+1) .prod-texto{padding-left:var(--margen)}.fila .prod:nth-child(4n) .prod-texto{padding-right:var(--margen)}
+  .temporada .pie-cuerpo{grid-template-columns:auto 1fr}
+  .album{grid-template-columns:5fr 4fr 3fr;gap:32px;align-items:start}
+  .hoja{display:grid;gap:44px}.hoja-2{margin-top:72px}.hoja .foto:nth-of-type(n){order:0;margin-top:0}
+  .focos{display:grid;grid-template-columns:minmax(320px,1fr) minmax(0,1.9fr);align-items:start}
+  .focos{padding-bottom:calc(17.5vw - 20px)}.focos::before{--w:clamp(700px,70vw,1080px);height:calc(var(--w)*.5625);background-size:var(--w) auto;background-position:calc(17vw - .62*var(--w)) 100%}.focos::after{height:33vw;background-size:100vw auto;transform:scaleY(.7);transform-origin:50% 100%}.focos-texto{padding-right:40px;padding-top:40px}.tendido{margin-top:0;padding:0 calc(var(--margen) - 10px) 0 0}
+}
+@media(min-width:760px){
+  html:not(.temporada) .portada{display:grid;grid-template-columns:minmax(0,1.05fr) minmax(0,1fr);min-height:600px}
+  html:not(.temporada) .portada-texto{padding-block:64px}
+  .portada-sobria{grid-template-columns:1fr 1.1fr;margin:0;gap:28px}.sobria-coach{height:100%;aspect-ratio:auto;min-height:600px}.sobria-escudo{padding:0}
+}
+@media(min-width:1240px){.barra{gap:22px}.barra-logo img{width:190px}.barra-nav{gap:26px}#musica span,.barra-wa span{display:inline;white-space:nowrap}}
+@media(min-width:1500px){
+  .fila:not(.fila-4){--cols:5;grid-template-columns:repeat(5,minmax(0,1fr))}
+  .fila:not(.fila-4) .prod:nth-child(n) .prod-texto{padding-inline:24px 20px}
+  .fila:not(.fila-4) .prod:nth-child(5n+1) .prod-texto{padding-left:var(--margen)}.fila:not(.fila-4) .prod:nth-child(5n) .prod-texto{padding-right:var(--margen)}
+  .fila-4 .prod-foto img{max-height:330px}
+  .album{grid-template-columns:566px 416px 300px;justify-content:space-between}
+  .coach{grid-template-columns:minmax(0,1fr) 760px}.coach-lead{max-width:560px;font-size:1.3125rem}.coach-hechos{grid-template-columns:1fr 1fr;gap:36px;max-width:none;padding-right:8%}
+}
+/* Álbum en pantalla grande: en la tercera hoja el pie va al lado de la foto; así las tres hojas terminan casi parejas. */
+@media(min-width:1800px){
+  .album{grid-template-columns:566px 416px 560px}
+  .hoja-3 .foto{display:grid;grid-template-columns:340px minmax(0,1fr);gap:0 24px;align-items:end;max-width:none}.hoja-3 figcaption{padding:0 0 2px}
+}
+/* Sin temporada: cortes rectos, sin crestas ni carámbanos. */
+html:not(.temporada) :is(.marcas,.presupuesto,.disco-t,.prod-foto)::after,
+html:not(.temporada) :is(.disco-t,.prod-foto)::before{display:none}
+@media(prefers-reduced-motion:reduce){[data-pausa]{display:none!important}html{scroll-behavior:auto}*,*::before,*::after{animation:none!important;transition:none!important}::backdrop{animation:none!important}}
+@media print{html,body{background:#fff}#d-ticket::backdrop{background:none}body>*:not(#d-ticket){display:none!important}#d-ticket{position:static;width:100%;background:#fff}.dt-acciones,#ticket-aviso{display:none}}
