@@ -393,7 +393,7 @@ function mensajePedido() {
   const n = $('nm').value.trim(); if (n) L.push('Nombre: ' + n);
   return L.join('\n');
 }
-/* Todo botón de WhatsApp pregunta primero con qué asesor. Los números están en #d-asesor (index.html). */
+/* Todo botón de WhatsApp pregunta primero a qué número. Los números están en #d-asesor (index.html). */
 let alEscoger = null;
 function pedirAsesor(mensaje, despues = null) {
   const d = $('d-asesor'); alEscoger = despues;
